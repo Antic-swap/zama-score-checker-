@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔥 Check Your Score!</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 600px; margin: 50px auto; padding: 20px; background: #f4f4f4; }
+        h1 { color: #333; text-align: center; }
+        button { background: #007bff; color: white; padding: 15px 30px; border: none; border-radius: 10px; cursor: pointer; font-size: 18px; display: block; margin: 20px auto; }
+        button:hover { background: #0056b3; }
+        #result { margin-top: 30px; font-size: 28px; font-weight: bold; text-align: center; padding: 20px; border-radius: 10px; }
+        .question { background: white; margin: 20px 0; padding: 20px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        label { display: block; margin: 10px 0; }
+        input[type="radio"] { margin-right: 10px; transform: scale(1.2); }
+    </style>
+</head>
+<body>
+    <h1>🎯 **Your Custom Score Checker!**</h1>
+    <p style="text-align: center; font-size: 18px;">Answer questions → **Instant Score!** 📊</p>
+    
+    <form id="quizForm">
+        <div class="question">
+            <p><strong>1. What is 2 + 2?</strong></p>
+            <label><input type="radio" name="q1" value="4"> 4 ✅</label>
+            <label><input type="radio" name="q1" value="5"> 5 ❌</label>
+        </div>
+        
+        <div class="question">
+            <p><strong>2. Capital of France?</strong></p>
+            <label><input type="radio" name="q2" value="paris"> Paris ✅</label>
+            <label><input type="radio" name="q2" value="london"> London ❌</label>
+        </div>
+        
+        <div class="question">
+            <p><strong>3. Largest planet in Solar System?</strong></p>
+            <label><input type="radio" name="q3" value="jupiter"> Jupiter ✅</label>
+            <label><input type="radio" name="q3" value="earth"> Earth ❌</label>
+        </div>
+        
+        <div class="question">
+            <p><strong>4. 10% of 100?</strong></p>
+            <label><input type="radio" name="q4" value="10"> 10 ✅</label>
+            <label><input type="radio" name="q4" value="20"> 20 ❌</label>
+        </div>
+        
+        <div class="question">
+            <p><strong>5. Does water boil at 100°C?</strong></p>
+            <label><input type="radio" name="q5" value="yes"> Yes ✅</label>
+            <label><input type="radio" name="q5" value="no"> No ❌</label>
+        </div>
+        
+        <button type="button" onclick="checkScore()">**🚀 Check My Score NOW!**</button>
+    </form>
+    
+    <div id="result"></div>
+
+    <script>
+        const answers = { q1: '4', q2: 'paris', q3: 'jupiter', q4: '10', q5: 'yes' };
+        
+        function checkScore() {
+            let score = 0;
+            const form = document.getElementById('quizForm');
+            const radios = form.querySelectorAll('input[type="radio"]:checked');
+            
+            radios.forEach(radio => {
+                if (radio.value === answers[radio.name]) score++;
+            });
+            
+            const total = Object.keys(answers).length;
+            const percent = Math.round(score / total * 100);
+            let message = '';
+            if (percent === 100) message = '🏆 **PERFECT! You\'re a Genius!**';
+            else if (percent >= 80) message = '🎉 **Excellent!**';
+            else if (percent >= 60) message = '👍 **Good Job!**';
+            else message = '📚 **Keep Practicing!**';
+            
+            document.getElementById('result').innerHTML = 
+                `<div style="background: ${percent >= 80 ? '#d4edda' : percent >= 60 ? '#fff3cd' : '#f8d7da'}; color: ${percent >= 80 ? '#155724' : percent >= 60 ? '#856404' : '#721c24'}; border: 2px solid ${percent >= 80 ? '#c3e6cb' : percent >= 60 ? '#ffeaa7' : '#f5c6cb'};">
+                    **Your Score: ${score}/${total} (${percent}%)** <br> ${message}
+                </div>`;
+        }
+    </script>
+</body>
+</html>
